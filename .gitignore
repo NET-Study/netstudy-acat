@@ -1,0 +1,9 @@
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/*
+.DS_Store
+*.log
+# local release artifacts
+NET-Study-ACAT-*.dmg
+NET-Study-ACAT-*.exe

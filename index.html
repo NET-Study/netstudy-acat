@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>NET Study ACAT</title>
+  </head>
+  <body>
+    <div id="app">
+      <header id="topbar">
+        <div id="brand-row">
+          <div id="brand">NET Study <span>ACAT</span></div>
+          <div id="scan-state" aria-live="polite">Scanning off</div>
+        </div>
+        <div id="toolbar" data-scan-group="toolbar" data-scan-label="Toolbar"></div>
+      </header>
+      <main id="content"></main>
+      <footer id="statusbar">
+        <span id="status-location"></span>
+        <span id="status-camera">Camera off</span>
+        <span id="status-speech">Speech ready</span>
+      </footer>
+    </div>
+    <div id="cam-parking">
+      <video id="cam-video" playsinline muted autoplay></video>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
