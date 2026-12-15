@@ -1,13 +1,10 @@
 name: Build Windows Installer
 
 on:
-  workflow_dispatch:
-    inputs:
-      release_tag:
-        description: 'Existing release tag (e.g. v1.0.0)'
-        required: true
-release:
-  types: [created, published]
+  workflow_dispatch: # Allows you to trigger builds manually from the Actions tab
+  push:
+    tags:
+      - 'v*' # Also triggers automatically when pushing a version tag (e.g., v1.0.0)
 
 jobs:
   build-windows:
@@ -41,9 +38,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tagName: ${{ inputs.release_tag || github.event.release.tag_name || github.ref_name }}
-          releaseName: ${{ inputs.release_tag || github.event.release.tag_name || github.ref_name }}
-          releaseDraft: false # Set to true ONLY if the existing release is still a draft
+          tagName: app-v__VERSION__
+          releaseName: 'App v__VERSION__'
+          releaseBody: 'See the assets below to download and install.'
+          releaseDraft: true
           prerelease: false
-          uploadPlainBinary: true # Optional: also uploads the standalone .exe alongside installers
+
 
