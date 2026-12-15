@@ -41,8 +41,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tagName: app-v__VERSION__
-          releaseName: 'App v__VERSION__'
-          releaseBody: 'See the assets below to download and install.'
-          releaseDraft: true
+          tagName: ${{ inputs.release_tag || github.event.release.tag_name || github.ref_name }}
+          releaseName: ${{ inputs.release_tag || github.event.release.tag_name || github.ref_name }}
+          releaseDraft: false # Set to true ONLY if the existing release is still a draft
           prerelease: false
+          uploadPlainBinary: true # Optional: also uploads the standalone .exe alongside installers
+
